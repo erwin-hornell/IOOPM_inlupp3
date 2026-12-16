@@ -16,15 +16,15 @@ public class Subtraction extends Binary
     @Override 
     public SymbolicExpression eval(Environment env)
     {
-        SymbolicExpression le = lhs.eval(env);
-        SymbolicExpression re = rhs.eval(env);
-        if(le.isComand()) return le;
-        if(re.isComand()) return re;
-        if(le.isConstant() && re.isConstant())
+        SymbolicExpression lhsEvaled = lhs.eval(env);
+        SymbolicExpression rhsEvaled = rhs.eval(env);
+        if(lhsEvaled.isComand()) return lhsEvaled;
+        if(rhsEvaled.isComand()) return rhsEvaled;
+        if(lhsEvaled.isConstant() && rhsEvaled.isConstant())
         {
-            return new Constant( ((Constant) le).get() - ((Constant) re).get());
+            return new Constant( ((Constant) lhsEvaled).get() - ((Constant) rhsEvaled).get());
         }
-        return new Subtraction(le, re);
+        return new Subtraction(lhsEvaled, rhsEvaled);
     }
     @Override 
     public String getName()
