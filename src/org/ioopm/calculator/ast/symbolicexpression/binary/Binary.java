@@ -29,5 +29,4 @@ public abstract class Binary extends SymbolicExpression
             spaces + "  \"rhs\": " + rhs.toString(indent + 2) + "\n" +
             spaces + "}";
     }
-
 }

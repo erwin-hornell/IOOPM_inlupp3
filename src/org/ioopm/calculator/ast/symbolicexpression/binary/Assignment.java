@@ -19,15 +19,15 @@ public class Assignment extends Binary{
     @Override 
     public SymbolicExpression eval(Environment env)
     {
-        SymbolicExpression le = lhs.eval(env);
-        if(le.isComand()) return le;
         if(rhs.isNamedConstant())
         {
             throw new IllegalAssignmentException("Error: cannot redefine named constant " + rhs.getName());
         }
-        env.put((Variable) rhs, le);
+        SymbolicExpression lhsEvaled = lhs.eval(env);
+        if(lhsEvaled.isComand()) return lhsEvaled;
+        env.put((Variable) rhs, lhsEvaled);
 
-        return le;
+        return lhsEvaled;
     }
 
     @Override

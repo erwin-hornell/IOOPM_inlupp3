@@ -1,5 +1,7 @@
 package org.ioopm.calculator.ast.symbolicexpression.binary;
 
+import org.ioopm.calculator.exceptions.IllegalDivisionException;
+
 import org.ioopm.calculator.ast.symbolicexpression.SymbolicExpression;
 import org.ioopm.calculator.ast.symbolicexpression.atom.Constant;
 import org.ioopm.calculator.parser.Environment;
@@ -16,19 +18,22 @@ public class Division extends Binary
     @Override 
     public SymbolicExpression eval(Environment env)
     {
-        SymbolicExpression le = lhs.eval(env);
-        SymbolicExpression re = rhs.eval(env);
-        if(le.isComand()) return le;
-        if(re.isComand()) return re;
-        if(le.isConstant() && re.isConstant())
+        SymbolicExpression lhsEvaled = lhs.eval(env);
+        SymbolicExpression rhsEvaled = rhs.eval(env);
+        if(lhsEvaled.isComand()) return lhsEvaled;
+        if(rhsEvaled.isComand()) return rhsEvaled;
+
+        if(((Constant) rhsEvaled).get() == 0)
         {
-            if(((Constant) re).get() == 0)
-            {
-                // throw exception
-            }
-            return new Constant( ((Constant) le).get() / ((Constant) re).get());
+            // throw exception
+            throw new IllegalDivisionException("Cannot divide with 0");
         }
-        return new Division(le, re);
+
+        if(lhsEvaled.isConstant() && rhsEvaled.isConstant())
+        {
+            return new Constant( ((Constant) lhsEvaled).get() / ((Constant) rhsEvaled).get());
+        }
+        return new Division(lhsEvaled, rhsEvaled);
     }
 
     @Override 

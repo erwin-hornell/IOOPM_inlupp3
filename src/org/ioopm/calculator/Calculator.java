@@ -3,6 +3,7 @@ package org.ioopm.calculator;
 import java.io.IOException;
 import org.ioopm.calculator.ast.symbolicexpression.SymbolicExpression;
 import org.ioopm.calculator.ast.symbolicexpression.atom.Variable;
+import org.ioopm.calculator.exceptions.IllegalDivisionException;
 import org.ioopm.calculator.exceptions.IllegalAssignmentException;
 import org.ioopm.calculator.exceptions.IllegalExpressionException;
 import org.ioopm.calculator.exceptions.SyntaxErrorException;
@@ -60,7 +61,7 @@ public class Calculator {
                     sucInputs++;
                 }
 
-            } catch(SyntaxErrorException | IllegalAssignmentException | IllegalExpressionException | IOException e)
+            } catch(SyntaxErrorException | IllegalAssignmentException | IllegalExpressionException | IOException | IllegalDivisionException e)
             {
                 System.out.println(e.getMessage());
                 continue;
